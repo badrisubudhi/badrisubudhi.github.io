@@ -1413,62 +1413,58 @@ nav {
 }
 
 /* ==========================================================================
-   STUDENTS SECTION AND CARDS
+   TEAM DIRECTORY
    ========================================================================== */
 
 .student-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 2rem;
   margin-top: 2rem;
   margin-bottom: 4rem;
 }
 
 .student-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  padding: 1.5rem;
   display: flex;
-  gap: 1rem;
   align-items: flex-start;
-  transition: var(--transition-smooth);
-  box-shadow: var(--shadow-subtle);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  gap: 1rem;
+  padding: 0;
+  background: transparent;
 }
 
 .student-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(255, 255, 255, 0.7);
+  transform: none;
+  box-shadow: none;
 }
 
 .student-avatar-wrapper {
-  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  flex: 0 0 25%;
+  min-width: 0;
 }
 
 .student-avatar-placeholder {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.5);
-  border: 2px solid var(--accent-color);
+  border: 1px solid var(--glass-border);
   color: var(--accent-color);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 1.1rem;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
-  transition: var(--transition-smooth);
+  font-size: 2rem;
 }
 
 .student-info {
-  flex-grow: 1;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.65rem;
 }
 
 .student-meta {
@@ -1487,7 +1483,8 @@ nav {
   letter-spacing: 0.03em;
 }
 
-.badge-phd {
+.badge-phd,
+.badge-postdoc {
   background: rgba(5, 150, 105, 0.1);
   color: var(--accent-color);
   border: 1px solid rgba(5, 150, 105, 0.2);
@@ -1951,16 +1948,47 @@ body.modal-open {
   }
 }
 
-/* Keep student portraits inside the existing circular avatar. */
+/* Use larger portraits in the left column of each team entry. */
 .student-avatar-photo {
   display: block;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 2px solid var(--accent-color);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
   object-fit: cover;
-  object-position: 50% 35%;
+  object-position: 50% 30%;
   background: #fff;
+}
+
+.student-avatar-illustration {
+  object-fit: contain;
+  padding: 0.6rem;
+  background: linear-gradient(145deg, rgba(167, 243, 208, 0.35), rgba(255, 255, 255, 0.9));
+}
+
+@media (max-width: 640px) {
+  .student-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .student-card {
+    gap: 1.25rem;
+  }
+
+  .student-name {
+    font-size: 1rem;
+  }
+
+  .student-topic {
+    font-size: 0.82rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .student-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Crawlable academic links. */

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Students | Badri Narayan Subudhi | IIT Jammu</title>
   <meta name="description" content="Current PhD and MTech researchers and PhD, MTech and MSc awarded students supervised by Dr. Badri Narayan Subudhi at IIT Jammu." />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=18" />
 
   <link rel="canonical" href="https://badrisubudhi.github.io/students.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -76,7 +76,7 @@
         <ul class="nav-links">
           <li><a href="./">Home</a></li>
           <li><a href="publications.html">Publications</a></li>
-          <li><a href="students.html" class="active">Students</a></li>
+          <li><a href="students.html" class="active">Team</a></li>
           <li><a href="https://www.iitjammu.ac.in/underwater-artificial-intelligence-lab/" target="_blank" rel="noopener noreferrer">Our Lab</a></li>
         </ul>
         <a href="https://www.linkedin.com/in/badri-n-subudhi-50883520/" target="_blank" rel="noopener noreferrer" class="cta-button" id="headerCta">
@@ -96,7 +96,7 @@
 
     <!-- Header / Back Navigation -->
     <div class="pub-header-row">
-      <h1 class="pub-page-title">Students & Alumni</h1>
+      <h1 class="pub-page-title">Our Research Team</h1>
       <a href="./" class="btn-back">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -115,7 +115,8 @@
       </div>
 
       <div class="pub-filter-tabs">
-        <button class="pub-tab-btn active" data-filter="all" data-label="All">All (46)</button>
+        <button class="pub-tab-btn active" data-filter="all" data-label="All">All (47)</button>
+        <button class="pub-tab-btn" data-filter="postdoc" data-label="Current Post Doc">Current Post Doc (1)</button>
         <button class="pub-tab-btn" data-filter="current-phd" data-label="Current Ph.D.">Current Ph.D. (6)</button>
         <button class="pub-tab-btn" data-filter="current-mtech" data-label="Current M.Tech">Current M.Tech (2)</button>
         <button class="pub-tab-btn" data-filter="past-phd" data-label="PhD Awarded">PhD Awarded (5)</button>
@@ -124,9 +125,28 @@
       </div>
     </div>
 
-    <!-- Student Cards Grid -->
+    <!-- Team Directory -->
     <div class="student-grid" id="studentGrid">
 
+    <div class="student-card" data-category="postdoc" data-status="current">
+      <div class="student-avatar-wrapper">
+        <img class="student-avatar-photo" src="students_images/Jeneessha.jpeg" alt="Dr. Jeneessha P" width="54" height="54" loading="lazy" decoding="async" />
+      </div>
+      <div class="student-info">
+        <div class="student-meta">
+          <span class="student-badge badge-postdoc">Postdoctoral Fellow</span>
+          <span class="student-status">Current</span>
+        </div>
+        <h3 class="student-name">Dr. Jeneessha P</h3>
+        <p class="student-topic"><span class="label">Research/Program:</span> Deep Learning, Graph Neural Networks, Bare-Metal AI, Image Processing</p>
+        <div class="student-institution">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width:13px;height:13px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          IIT Jammu
+        </div>
+      </div>
+    </div>
     <div class="student-card" data-category="current-phd" data-status="current">
       <div class="student-avatar-wrapper">
         <img class="student-avatar-photo" src="students_images/Gokul_Singh_Chauhan.jpeg" alt="Mr. Gokul Singh Chauhan" width="54" height="54" loading="lazy" decoding="async" />
@@ -1145,6 +1165,21 @@
       const studentGrid = document.getElementById('studentGrid');
       const noResults = document.getElementById('studentNoResults');
 
+      studentGrid.querySelectorAll('.student-avatar-placeholder').forEach(placeholder => {
+        const studentCard = placeholder.closest('.student-card');
+        const studentName = studentCard.querySelector('.student-name').textContent.trim();
+        const isGirl = /^(Ms\.|Mrs\.)\s/.test(studentName);
+        const portrait = document.createElement('img');
+        portrait.className = 'student-avatar-photo student-avatar-illustration';
+        portrait.src = `students_images/${isGirl ? 'girl' : 'boy'}.jpg`;
+        portrait.alt = `Illustration representing ${studentName}`;
+        portrait.width = 280;
+        portrait.height = 350;
+        portrait.loading = 'lazy';
+        portrait.decoding = 'async';
+        placeholder.replaceWith(portrait);
+      });
+
       let currentFilter = 'all';
       let searchQuery = '';
 
@@ -1216,7 +1251,7 @@
         <a href="./">Home</a>
         <a href="publications.html">Publications</a>
         <a href="books.html">Books</a>
-        <a href="students.html">Students</a>
+        <a href="students.html">Team</a>
         <a href="https://w.iitjammu.ac.in/faculty/~badrinsubudhi" target="_blank" rel="noopener noreferrer">IIT Jammu faculty profile</a>
         <a href="https://scholar.google.com/citations?user=M9m3zv4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         <a href="https://dblp.org/pid/14/6448.html" target="_blank" rel="noopener noreferrer">DBLP</a>
