@@ -1436,6 +1436,26 @@ nav {
   line-height: 1.3;
 }
 
+@media (min-width: 1025px) {
+  .student-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-card {
+    grid-column: 1 / -1;
+  }
+
+  .student-card[data-category="past-mtech"],
+  .student-card[data-category="past-msc"] {
+    grid-column: span 1;
+  }
+
+  .student-card[data-category="past-mtech"] .student-avatar-wrapper,
+  .student-card[data-category="past-msc"] .student-avatar-wrapper {
+    flex-basis: 25%;
+  }
+}
+
 @media (max-width: 768px) {
   .student-section-heading {
     font-size: 1.6rem;
